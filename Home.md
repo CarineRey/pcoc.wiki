@@ -4,23 +4,24 @@
 
 (For full explanation of the pipeline, see the [associated paper](www.waitforit.org)).
 
-**PCOC** is a convergence detection tool with two main facets.
-(i) First, it allows to detect convergence in a real user-provided dataset (species tree and amino-acid alignment).
-(ii) **PCOC** also allows users to simulate a dataset and compare the power of methods that detect convergence in it.
+**PCOC** is a convergence detection tool with two main facets:
+
+I.  **PCOC** allows to detect convergence in a real user-provided dataset (species tree and amino-acid alignment).
+     * Conditions to use the **PCOC** *detection* pipeline:
+         * you already have a real dataset, *i.e.* (at least) an amino-acid alignment and a corresponding species tree
 
 
-  * Conditions to use the **PCOC** *detection* pipeline: you already have a real dataset, *i.e.* (at least) an amino-acid alignment and a corresponding species tree
+II. **PCOC** allows users to simulate a dataset and compare the power of methods that detect convergence in it.
+     * Conditions to use the **PCOC** *simulation* pipeline:
+ 
+        * you want to start a project on convergence and you wonder how many samples are necesary to have enough power to detect convergence. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size.
 
-  * Conditions to use the **PCOC** *simulation* pipeline:
-
-    * you want to start a project on convergence and you wonder how many samples are necesary to have enough power to detect convergence. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size.
-
-    * you want to test the underlying model of **PCOC** and compare it to other algorithms used to detect convergence
+        * you want to test the underlying model of **PCOC** and compare it to other algorithms used to detect convergence
 
 
-# Using **PCOC** to detect convergence in a real dataset
+# I. Using **PCOC** to detect convergence in a real dataset
 
-## Prerequisite on input data
+## 1. Prerequisite on input data
 
 The user needs:
 
@@ -70,7 +71,7 @@ the **input** tree should be this (and not the *real* species tree):
 
 This needs to be taken into account if you want to use **PCOC** in *batch mode*: the same species tree can be used for a batch of alignments *only* if all alignments harbours the same number of sequences per species. This is a current limitation that will be developed in the future.
 
-## **PCOC** Installation
+## 2. **PCOC** Installation
 
 PCOC relies on the `Bpp` suite (https://github.com/BioPP/bppsuite) which is in constant development. In order to avoid installation and compilation of the latest version on your machine (this can take a long time), we suggest you to use `Docker`. Of course, you can also use **PCOC** without Docker but `Docker` is the easiest way to use the **PCOC** toolkit locally. `Docker` will create a local environment on your computer that will contain **PCOC** dependencies  (`Bpp` and `python` with some modules (`ete3` and `Biopython`)).They will all be packaged within the **PCOC** `Docker` image. 
 
@@ -111,10 +112,10 @@ Thus, to run **PCOC**, simply type:
 $CMD_PCOC_DOCKER [SOME PCOC TOOL] [SOME PCOC OPTIONS]
 ```
 
-## Usage
+## 3. Usage
 
 
-### Prepare tree for detection analysis: set putative convergent species/nodes
+### A. Prepare tree for detection analysis: set putative convergent species/nodes
 
 Based on biological relevance of the studied taxon, each user determines manually which species/nodes are good candidates to detect convergence. *Note that the convergence is not detected at the **species** level but rather on **sites** in alignments.*  This is done with the `pcoc_num_tree.py` script.
 
@@ -167,7 +168,7 @@ scenario="8,0,1,2,3,4,5,6,7/49,45,46,47,48/38/98,78,79,80,81,82,83,84,85,86,87,8
 $CMD_PCOC_DOCKER pcoc_num_tree.py -t tree_dir/tree.nw -o num_tree.pdf -m $scenario 
 ```
 
-### Run detection analysis 
+### B. Run detection analysis 
 
 This is done by the `pcoc_det.py` script.see man page for full list of options: `$CMD_PCOC_DOCKER pcoc_det.py -h`
 
@@ -234,11 +235,13 @@ $CMD_PCOC_DOCKER pcoc_det.py -t  tree_dir/tree.nw -aa ali.fa -o  output_pcoc_det
 ```
 The sites with a `*` in the image output correspond to the candidate sites (set with `-ph`).
 
-# Using **PCOC** to simulate a dataset and compare convergent detection tools in it
 
-This is done by the `pcoc_sim.py` script.see man page for full list of options: `$CMD_PCOC_DOCKER pcoc_sim.py -h`
 
-*It is not discourage to start the read of this manual here, at least for the instalation part (XXlinkXX)*
+___
+
+
+# II. Using **PCOC** to simulate a dataset and compare convergent detection methods in it
+
 
 **PCOC** allows users to simulate a dataset and compare **PCOC** with other convergence detection tools (using the simulated dataset). This **PCOC** feature can be used in 2 main situations:
     
@@ -246,13 +249,20 @@ This is done by the `pcoc_sim.py` script.see man page for full list of options: 
 
     * you want to test the underlying model of **PCOC** and compare it to other algorithms used to detect convergence
 
-In both cases, the options will be exactly the same. The only thing that differs between these approaches is the definition of the convergence scenario. 
+In both cases previously presented, the options will be exactly the same. The only thing that differs between these approaches is the definition of the convergence scenario. 
+
 
 (i) In the first situation, you provide a candidate convergence scenario (relevant to the biology of the studies species). In practice, you have a species tree with given convergent events and you want to test the power of convergent detection tools on this particular topology.
 
 (ii) In the second situation, the convergence scenario will be randomly generated. You have one (or more) species tree(s) and you want to compare the power of **PCOC** with other convergence detection tools under 
  random convergent scenarios on this (these) topologies. 
 
+
+*If you have not yet install **PCOC** see [the installation part in the **PCOC** detection pipeline section](XXlinkXX)*
+
+## 1. Usage
+
+The **PCOC** simulation and benchmark part is done by the `pcoc_sim.py` script. see man page for full list of options: `$CMD_PCOC_DOCKER pcoc_sim.py -h`
 
 > *If you don't have a species tree yet, you can use the dataset from [Besnard *et al.*, 2009](https://doi.org/10.1093/molbev/msp103) used in the **PCOC** paper and courteously provided by the authors:*
 >```{sh}
@@ -262,9 +272,7 @@ wget https://raw.githubusercontent.com/CarineRey/pcoc/master/data/det/cyp_coding
 mv tree_dir/cyp_coding.phy_phyml_tree.txt tree_dir/tree.nw
 ```
 
-
-
-A typical **PCOC** simulation and detection pipeline has three main parts:
+A typical **PCOC** simulation and detection pipeline is composed of three main steps:
 * Define the convergent scenario(s)
 * Simulate the data accordingly (this will be different under different scenarios)
 * Test for convergence in the simulated data using different methods (including **PCOC**)
@@ -274,8 +282,7 @@ Thus, **PCOC** command-lines will be divided into "blocks" that correspond to th
  ```{sh}
 $CMD_PCOC_DOCKER -td tree_dir -o output_pcoc_sim[...]
 ```
-
-Below, we'll go through all the "blocks" step by step.
+Below, we'll go through all the "steps" step by step.
 
 
 ### Define the convergent scenarios
@@ -346,4 +353,40 @@ Finally, **pcoc_det.py** can use and compare 3 methods to detect convergence in 
 See the associated paper for more details.
 
 For more reality in the PCOC model, by default,  a different set of amino-acid profiles (C10) is used to detect convergence, you can use the C60 profiles using `-CATX_est 60`.
+
+## 2. Some example taken from the PCOC paper
+
+In this section, some command-lines used in the **PCOC** paper will be used as examples but option values have been change to reduce the computational time.
+
+The 2nd figure of the paper address the impact of:
+* a. the number of convergent events on the capability to detect convergence.
+
+```{sh}
+$CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60
+```
+
+* b. the branch length on the capability to detect convergence.
+
+```{sh}
+bl_l="0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1"
+for bl in $bl_l
+do
+$CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 32 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c 5 -c_max 7 -cpu 8 --pcoc --ident --topo  -CATX_est 10 -CATX_sim 60 -bl_new $bl
+done
+```
+
+Some figures of the supplementary data address the robustness of the **PCOC** models toward some noisy simulated dataset:
+
+* a. noise in the alignment
+
+```{sh}
+$CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60 --ali_noise
+```
+* b. noise add in the branch length after simulate the alignment
+
+```{sh}
+$CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60 --bl_noise
+```
+
+
 
