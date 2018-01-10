@@ -6,12 +6,12 @@
 
 **PCOC** is a convergence detection tool with two main facets:
 
-I.  **PCOC** allows to detect convergence in a real user-provided dataset (species tree and amino-acid alignment).
+* I.  **PCOC** allows to detect convergence in a real user-provided dataset (species tree and amino-acid alignment).
      * Conditions to use the **PCOC** *detection* pipeline:
          * you already have a real dataset, *i.e.* (at least) an amino-acid alignment and a corresponding species tree
 
 
-II. **PCOC** allows users to simulate a dataset and compare the power of methods that detect convergence in it.
+* II.  **PCOC** allows users to simulate a dataset and compare the power of methods that detect convergence in it.
      * Conditions to use the **PCOC** *simulation* pipeline:
  
         * you want to start a project on convergence and you wonder how many samples are necesary to have enough power to detect convergence. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size.
