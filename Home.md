@@ -354,7 +354,7 @@ See the associated paper for more details.
 
 For more reality in the PCOC model, by default,  a different set of amino-acid profiles (C10) is used to detect convergence, you can use the C60 profiles using `-CATX_est 60`.
 
-## 2. Some example taken from the PCOC paper
+## 2. Some examples taken from the PCOC paper
 
 In this section, some command-lines used in the **PCOC** paper will be used as examples but option values have been change to reduce the computational time.
 
