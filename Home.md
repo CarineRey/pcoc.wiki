@@ -1,0 +1,349 @@
+# PCOC
+
+![](etc/logo.png)
+
+(For full explanation of the pipeline, see the [associated paper](www.waitforit.org)).
+
+**PCOC** is a convergence detection tool with two main facets.
+(i) First, it allows to detect convergence in a real user-provided dataset (species tree and amino-acid alignment).
+(ii) **PCOC** also allows users to simulate a dataset and compare the power of methods that detect convergence in it.
+
+
+  * Conditions to use the **PCOC** *detection* pipeline: you already have a real dataset, *i.e.* (at least) an amino-acid alignment and a corresponding species tree
+
+  * Conditions to use the **PCOC** *simulation* pipeline:
+
+    * you want to start a project on convergence and you wonder how many samples are necesary to have enough power to detect convergence. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size.
+
+    * you want to test the underlying model of **PCOC** and compare it to other algorithms used to detect convergence
+
+
+# Using **PCOC** to detect convergence in a real dataset
+
+## Prerequisite on input data
+
+The user needs:
+
+* an amino-acid alignment
+* a "species" tree with values for branch length (or the nearest possible)
+
+When you have this data, you can install **PCOC**.
+
+If you don't have your data yet, you can use the dataset from [(Besnard *et al.*, 2009)](https://doi.org/10.1093/molbev/msp103) used in the PCOC paper and courteously provided by the authors:
+
+> Besnard, G., Muasya, A. M., Russier, F., Roalson, E. H., Salamin, N., and Christin, P.-A. 2009. Phylogenomics of C4 Photosynthesis in Sedges (Cyperaceae): Multiple Appearances and Genetic Convergence. Molecular Biology and Evolution, 26(8): 1909–1919, https://doi.org/10.1093/molbev/msp103
+
+```{sh}
+#get the PEPC protein alignment for sedges (plant species at C3/C4 transition), and rename this alignment with shorter name
+wget  https://raw.githubusercontent.com/CarineRey/pcoc/master/data/det/cyp_coding.aa.coor_mays.fa
+mv cyp_coding.aa.coor_mays.fa ali.fa
+
+#get the corresponding tree, rename it and move it to a new folder
+mkdir -p tree_dir
+wget https://raw.githubusercontent.com/CarineRey/pcoc/master/data/det/cyp_coding.phy_phyml_tree.txt -P tree_dir
+mv tree_dir/cyp_coding.phy_phyml_tree.txt tree_dir/tree.nw
+```
+
+**Of note**: the species tree needs to have the **exact** same labels (same number of labels, same names) as the alignment. If a duplication event occurs in species B, and a gene loss in species C, the "species" tree needs to be modified so that species B appears twice and species C is not present.
+
+For instance, if the "real" species tree is this,
+```
+         /-A
+      /-|
+   /-|   \-B (duplication event)
+  |  |
+--|   \-C (gene loss)
+  |
+   \-D
+```
+the **input** tree should be this (and not the *real* species tree):
+
+```
+      /-A
+   /-|
+  |  |   /-B1
+--|   \-|
+  |      \-B2
+  |
+   \-D
+```
+
+This needs to be taken into account if you want to use **PCOC** in *batch mode*: the same species tree can be used for a batch of alignments *only* if all alignments harbours the same number of sequences per species. This is a current limitation that will be developed in the future.
+
+## **PCOC** Installation
+
+PCOC relies on the `Bpp` suite (https://github.com/BioPP/bppsuite) which is in constant development. In order to avoid installation and compilation of the latest version on your machine (this can take a long time), we suggest you to use `Docker`. Of course, you can also use **PCOC** without Docker but `Docker` is the easiest way to use the **PCOC** toolkit locally. `Docker` will create a local environment on your computer that will contain **PCOC** dependencies  (`Bpp` and `python` with some modules (`ete3` and `Biopython`)).They will all be packaged within the **PCOC** `Docker` image. 
+
+If you don't have Docker on your machine, get it [here](https://docs.docker.com/engine/installation/) first. (*Be aware that installation might differ if you're a Linux, a Mac or a Windows user.*)
+
+To download or update the docker image you have to type the following command line:
+    
+```{sh}
+docker pull carinerey/pcoc
+```
+*Note:* Mac users may first need to start Docker using the Docker application (if it's not running in background). If not, you could get the error message `Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?`.
+
+Then, to use **PCOC** through a docker container (containing the **PCOC**  image), you have to type:
+
+```{sh}
+# run as user (to have user permission on output files) ##NOT WORKING
+docker run -e LOCAL_USER_ID=`id -u $USER` --rm -v $PWD:$PWD -e CWD=$PWD carinerey/pcoc [SOME PCOC TOOL] [SOME PCOC OPTIONS]
+```
+
+What does this command line mean?
+
+* `docker run [container options] [image] [cmd]`  is the command to launch a `[cmd]` in a docker container with the specified `[container options]` containing a given `[image]`.
+* `` -e LOCAL_USER_ID=`id -u $USER` ``: allows you to get read and write permissions on the ouput files (if you remove this part of the command line, files will belong to the root user).
+* `-v $PWD:$PWD`: allows sharing the current directory between your computer and the container.
+* `--rm`: allows automaticlly removing the container when the job is finished (this limits disk space usage)
+* `-e CWD=$PWD` : allows to specify the current working directory and use relative path from this directory (here `$PWD`) 
+*  `carinerey/pcoc ` is the name of the docker image hosted on DockerHub
+*  `[SOME PCOC TOOL] [SOME PCOC OPTIONS] ` is the command run in the container (see below)
+
+Below, we will shorten this command line by passing all the Docker options into an environment variable.
+
+```{sh}
+CMD_PCOC_DOCKER="docker run -e LOCAL_USER_ID=`id -u $USER` --rm -v $PWD:$PWD -e CWD=$PWD carinerey/pcoc"
+```
+Thus, to run **PCOC**, simply type: 
+
+```{sh}
+$CMD_PCOC_DOCKER [SOME PCOC TOOL] [SOME PCOC OPTIONS]
+```
+
+## Usage
+
+
+### Prepare tree for detection analysis: set putative convergent species/nodes
+
+Based on biological relevance of the studied taxon, each user determines manually which species/nodes are good candidates to detect convergence. *Note that the convergence is not detected at the **species** level but rather on **sites** in alignments.*  This is done with the `pcoc_num_tree.py` script.
+
+#### - The 1st step is to "number" the tree: each node in the input tree is labeled and given a number. 
+
+
+```{sh}
+$CMD_PCOC_DOCKER pcoc_num_tree.py -t tree_dir/tree.nw -o num_tree.pdf ##takes a few seconds; replace file name of tree.nw with your input tree
+```
+
+#### - In the 2nd step, you use the numbered tree (output of the 1st step) to write a string corresponding to the convergent scenario you are interested in
+
+
+The string looks like `1,2,3/55,56/67`. The syntax is defined as such:
+
+* a clade of nodes corresponding to a same convergent transition is written as a list of node IDs separated by a `,`. **The node ID corresponding to the initial convergent transition must be the first number** (here, `1`, `55` and `67`).
+
+* each independant set of nodes corresponding to independant convergent clades are separated by a `/`.
+
+
+In the example dataset used in the **PCOC** paper, species with the convergent phenotypes are (see the figure in num_tree.pdf for the node IDs):
+
+| 1st convergent clade                                  | 2nd convergent clade          | 3rd convergent clade       | 4th convergent clade        | 5th convergent clade          |
+|--------------------------------------------------------|-----------------------------------|----------------------------------|----------------------------------|----------------------------------|
+| Ele.bald (node 0)                                      | Bulbostyl (38)                    | Fimb.li2 (45)                    | Cyp.capi (78)                    | Rhy.rubr (133)                   |
+| Ele.bal2 (node 1)                                      | all internal nodes in this group  | Fimb.di2 (46)                    | Volkiell (79)                    | Rhy.glob (134)                   |
+| Ele.bal4 (node 3)                                      |                                   | Fimb.fer (47)                    | Cyp.ust2 (80)                    | Rhy.glo2 (135)                   |
+| Ele.vivi (node 5)                                      |                                   | all internal nodes in this group | Remirea  (81)                    | all internal nodes in this group |
+| Ele.vivA (node 6)                                      |                                   |                                  | Cyp.iria (82)                    |                                  |
+| all internal nodes in this group (nodes 2, 4, 7 and 8) |                                   |                                  | Killinga (83)                    |                                  |
+|                                                        |                                   |                                  | Pycreus  (84)                    |                                  |
+|                                                        |                                   |                                  | Cyp.long (86)                    |                                  |
+|                                                        |                                   |                                  | Cyp.rotu (87)                    |                                  |
+|                                                        |                                   |                                  | Cyp.papy (89)                    |                                  |
+|                                                        |                                   |                                  | Cyp.ustu (90)                    |                                  |
+|                                                        |                                   |                                  | all internal nodes in this group |                                  |
+
+so the string corresponding to this scenario is:
+
+`8,0,1,2,3,4,5,6,7/49,45,46,47,48/38/98,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97/137,133,134,135,136`.
+
+(Remember that the common ancestor of each clade with a convergent transition has to be the first in the list.)
+
+#### - (Optional) The 3rd step is to visualize the final tree with colored labeled branches (to ascertain that no branch has been forgotten during 2nd step)
+
+
+```{sh}
+# this takes a few seconds
+scenario="8,0,1,2,3,4,5,6,7/49,45,46,47,48/38/98,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97/137,133,134,135,136"
+$CMD_PCOC_DOCKER pcoc_num_tree.py -t tree_dir/tree.nw -o num_tree.pdf -m $scenario 
+```
+
+### Run detection analysis 
+
+This is done by the `pcoc_det.py` script.see man page for full list of options: `$CMD_PCOC_DOCKER pcoc_det.py -h`
+
+#### Minimal usage:
+
+To run the detection tool of the PCOC toolkit, you need the amino-acid alignment of the studied gene, the "species" tree with values for branch lengths, and the string corresponding to the convergent scenario (obtained from the previous section).
+
+With the option `-f`, you can fix the threshold at which a position is retained if its posterior probability is above this threshold for one of the 3 implemented models (PCOC, PC or OC).
+
+```{sh}
+# here we set the threshold to 0.8
+# this takes one minute maximum
+$CMD_PCOC_DOCKER pcoc_det.py -t tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario -f 0.8
+```
+
+Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where "yyyymmdd_hhmmss" corresponds to date and time of the analysis.
+
+You will find:
+
+  * `ali.filtered_results.tsv`: a tabular file with posterior probabilities for each position with a posterior probability above the threshold of one of the PCOC models (PCOC, PC and OC; see -f/-f_pcoc/-f_pc/-f_oc)
+  * `ali.results.tsv`: a tabular file with posterior probabilities for all positions according the **PCOC** models (PCOC, PC and OC)
+  * `Run_metadata.tsv`: a tabular file with metadata about this run
+  * `pcoc_det.log`: a log file
+
+*Of note*: if you want to get the alignment of filtered positions only, add the `--no_cleanup_fasta` option to your command. This will create a directory named `fasta` with these particular positions for each model (PCOC, PC and OC) and the union of them. You will most probably only use the output from the PCOC model (PC and OC outputs are for people interested on PCOC underlying models).
+
+#### Graphical output options:
+    
+You can get a graphical output for all positions using  ` --plot_complete_ali ` (default is pdf output, add `--svg` for svg output)
+    
+```{sh}
+$CMD_PCOC_DOCKER pcoc_det.py -t  tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario --plot_complete_ali
+```
+You will additionnally find in the output directory:
+
+* `ali_plot_complete.pdf`: a plot of the tree, the complete alignment and the posterior probability according to PCOC models (only if `--plot_complete_ali` has been used)
+  
+* You can get a graphical output for only the filtered positions using ` --plot ` and reorder them in function of their posterior probability with `--reorder`
+    
+```{sh}
+$CMD_PCOC_DOCKER pcoc_det.py -t  tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario --plot --reorder
+```
+
+You will additionnaly find in the output directory:
+
+  * `ali_plot_filtered_PCOC.pdf`: the same plot as `ali_plot_complete.pdf` but filtered for the positions with a posterior probability according to the PCOC model above `-f` threshold (only if `--plot`)
+  * `ali_plot_filtered_PC.pdf`: the same plot as ali_plot_filtered_PCOC.pdf but for the PC model 
+  * `ali_plot_filtered_OC.pdf`: the same plot as ali_plot_filtered_ali_PCOC.pdf but for the OC model 
+  * `ali_plot_filtered_union.pdf`: the same plot with the union of all positions wit the different models
+
+ * You can also add user defined sites in the ouput and highlight them
+
+Based on previous work, you can have a list of candidate sites that are susceptible to be under convergent evolution. If you want to visualize how these sites go through the **PCOC** *detection* pipeline, you can choose to specifically display them in the output with the option `-ph`.
+
+It the example dataset, this is the case for 16 sites (based on Besnard et al. (2009)).
+
+```{sh}
+candidates="505,540,572,573,623,665,731,733,749,751,761,770,780,810,839,906"
+```
+You can visualize them by typing:
+    
+```{sh}
+$CMD_PCOC_DOCKER pcoc_det.py -t  tree_dir/tree.nw -aa ali.fa -o  output_pcoc_det -m $scenario  -f 0.8 --plot --reorder -ph $candidates
+```
+The sites with a `*` in the image output correspond to the candidate sites (set with `-ph`).
+
+# Using **PCOC** to simulate a dataset and compare convergent detection tools in it
+
+This is done by the `pcoc_sim.py` script.see man page for full list of options: `$CMD_PCOC_DOCKER pcoc_sim.py -h`
+
+*It is not discourage to start the read of this manual here, at least for the instalation part (XXlinkXX)*
+
+**PCOC** allows users to simulate a dataset and compare **PCOC** with other convergence detection tools (using the simulated dataset). This **PCOC** feature can be used in 2 main situations:
+    
+    * you want to start a project on convergence and you wonder how many samples are necesary to have enough power to detect convergence. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size
+
+    * you want to test the underlying model of **PCOC** and compare it to other algorithms used to detect convergence
+
+In both cases, the options will be exactly the same. The only thing that differs between these approaches is the definition of the convergence scenario. 
+
+(i) In the first situation, you provide a candidate convergence scenario (relevant to the biology of the studies species). In practice, you have a species tree with given convergent events and you want to test the power of convergent detection tools on this particular topology.
+
+(ii) In the second situation, the convergence scenario will be randomly generated. You have one (or more) species tree(s) and you want to compare the power of **PCOC** with other convergence detection tools under 
+ random convergent scenarios on this (these) topologies. 
+
+
+> *If you don't have a species tree yet, you can use the dataset from [Besnard *et al.*, 2009](https://doi.org/10.1093/molbev/msp103) used in the **PCOC** paper and courteously provided by the authors:*
+>```{sh}
+#get the corresponding tree, rename it and move it to a new folder
+mkdir -p tree_dir
+wget https://raw.githubusercontent.com/CarineRey/pcoc/master/data/det/cyp_coding.phy_phyml_tree.txt -P tree_dir
+mv tree_dir/cyp_coding.phy_phyml_tree.txt tree_dir/tree.nw
+```
+
+
+
+A typical **PCOC** simulation and detection pipeline has three main parts:
+* Define the convergent scenario(s)
+* Simulate the data accordingly (this will be different under different scenarios)
+* Test for convergence in the simulated data using different methods (including **PCOC**)
+
+Thus, **PCOC** command-lines will be divided into "blocks" that correspond to the different steps in this pipeline. Prior to each analysis, you will have to define the directory containing your tree(s) (`-td` option) and the output directory (`-o` option).
+
+ ```{sh}
+$CMD_PCOC_DOCKER -td tree_dir -o output_pcoc_sim[...]
+```
+
+Below, we'll go through all the "blocks" step by step.
+
+
+### Define the convergent scenarios
+
+In both situations (user-defined or random scenario), **PCOC** will *randomly* choose ONE number of convergent events between a minimum (`c_min`) and a maximum number (`c_max`). If you use `-c`, the number of convergent events will be fixed to `-c`. `c` can still be used in combination with `c_max` to pick `-c` convergent events among `-c_max` events.
+
+To run **PCOC** multiple times and test different scenarios, use the `-n_sc` option. For instance, to repeat the test 10 times:
+ ```{sh}
+ [...]  -n_sc 10  [...]
+```
+
+ * If you have a given convergent scenario, you have to set the scenario (the so-called `$scenario` variable above) using the same syntax defined in the [previous section](#--in-the-2nd-step-you-use-the-numbered-tree-output-of-the-1st-step-to-write-a-string-corresponding-to-the-convergent-scenario-you-are-interested-in)
+
+The `c_max` will be fixed as the total number of convergent events in the given scenario and the default `c_min` is 2 (except if you use `--c_min`). *Note that `c_min` has to be above 2 because convergence has to happen in at least 2 clades. Likewise, `c_max` has to be below the species number.*
+
+For instance, in the Besnard et al. (2009) dataset, `c_max` = 5. If you want to force **PCOC** to test these 5 events, use `-c 5` (If you set `c_max 5`, **PCOC** will randomly choose a number of events between 2 and 5 among the 5 possible).
+ ```{sh}
+ $scenario="8,0,1,2,3,4,5,6,7/49,45,46,47,48/38/98,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97/137,133,134,135,136"
+ [...]  -m $scenario  [...]
+```
+
+* If you want to test random convergent scenarios:
+
+
+You have to fix the `c_max` and the `c_min` of convergent event and **PCOC** will randomly place them in the tree. ( You can use the `--plot_event_repartition` option to see the distribution in the tree).
+
+**Note: To be fair when you compare 2 and 7 events in a topology, PCOC will first draw up the maximum number of convergent events then randomly choose a number in them (between the `c_min` and the `c_max` -- except if you use `-c`) . In fact, it is simpler to place 2 events closest to the root than 7 in the tree.**
+
+ ```{sh}
+ [...]  -c_min 2 -c_max 7 [...]
+```
+
+
+**PCOC** can not modify the species tree topology but can modify the branch lengths. You can:
+
+* multiply all the branch lengths by a factor X using `--flg`
+* change all the branch langth by a same value X using `--bl_new`
+
+
+### Simulate the data accordingly the convergent scenario
+ 
+At once **PCOC** has place the convergent events on the species tree, it will use it to generate:
+     -  an alignment  corresponding to this scenario. 
+     -  an alignment corresponding to the same tree but without convergent evolution (to test false positives)
+
+*note: the length of the alignments can be set with -n_sites*
+
+Sequence generation is based on the evolution of sequences  from the root to the leaves of the tree according amino-acid profiles (i.e. set of amino-acid frequencies).
+PCOC uses the C60 profiles (containing 60 amino-acid profiles) defined in (XXXREFXXX). A couple of profiles is draw up and the first is qualified as ancestor and the second convergent.
+In the convergent scenario, PCOC sets the convergent profile to the nodes after a convergent transition node and the other nodes have the ancestral profile (see the pcoc paper for more details).
+You can use the C10 profiles (containing 10 amino-acid profiles) instead of C60 using  `-CATX_sim 10`.
+
+By default, only one couple of profiles is used for a scenario but you can use the `-nb_sampled_couple` to increase this number and generate independant alignments corresponding to the same scenario.
+
+
+To incerase the likelihood of the data, you can add some noise in the simulated data. You can either:
+    
+* add noise in the alignment by adding profiles in the tree (see associated paper) using `--ali_noise`
+
+* add noise in the scenario by modyfiyng the branch length after simulating the data to use mis-estimated branch lengths for the folowing detection part using `--bl_noise`
+
+### Test for convergence in the simulated data using different methods (including **PCOC**)
+
+Finally, **pcoc_det.py** can use and compare 3 methods to detect convergence in the simulated dataset:
+*  the **PCOC** models   using  `-pcoc`
+*  a method detecting identical substitutions in convergent clades  using `-ident`
+*  a topological method using  `-topo`
+See the associated paper for more details.
+
+For more reality in the PCOC model, by default,  a different set of amino-acid profiles (C10) is used to detect convergence, you can use the C60 profiles using `-CATX_est 60`.
+
