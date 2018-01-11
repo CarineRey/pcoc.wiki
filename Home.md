@@ -258,7 +258,7 @@ In both cases previously presented, the options will be exactly the same. The on
  random convergent scenarios on this (these) topologies. 
 
 
-*If you have not yet install **PCOC** see [the installation part in the **PCOC** detection pipeline section](XXlinkXX)*
+*If you have not yet install **PCOC** see [the installation part in the **PCOC** detection pipeline section](#2-pcoc-installation)*
 
 ## 1. Usage
 
