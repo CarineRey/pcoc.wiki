@@ -245,9 +245,9 @@ ___
 
 **PCOC** allows users to simulate a dataset and compare **PCOC** with other convergence detection tools (using the simulated dataset). This **PCOC** feature can be used in 2 main situations:
     
-    * you want to start a project on convergence and you wonder how many samples are necesary to have enough power to detect convergence. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size
+* you want to start a project on convergence and you wonder how many samples are necesary to have enough power to detect convergence. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size
 
-    * you want to test the underlying model of **PCOC** and compare it to other algorithms used to detect convergence
+* you want to test the underlying model of **PCOC** and compare it to other algorithms used to detect convergence
 
 In both cases previously presented, the options will be exactly the same. The only thing that differs between these approaches is the definition of the convergence scenario. 
 
