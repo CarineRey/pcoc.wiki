@@ -310,10 +310,10 @@ For instance, in the Besnard et al. (2009) dataset, `c_max` = 5. If you want to 
 
 You have to fix the `c_max` and the `c_min` of convergent event and **PCOC** will randomly place them in the tree. ( You can use the `--plot_event_repartition` option to see the distribution in the tree).
 
-**Note: To be fair when you compare 2 and 7 events in a topology, PCOC will first draw up the maximum number of convergent events then randomly choose a number in them (between the `c_min` and the `c_max` -- except if you use `-c`) . In fact, it is simpler to place 2 events closest to the root than 7 in the tree.**
+*Note: To be fair when you compare 2 and 7 events in a topology, PCOC will first draw up the maximum number of convergent events and then randomly choose a number between those two (between the* `c_min` *and the* `c_max` *– except if you use* `-c`*) . In fact, it is more simple to place 2 events closest to the root of the tree than 7.*
 
  ```{sh}
- [...]  -c_min 2 -c_max 7 [...]
+ [...]  -c_min 2 -c_max 7 [...] #this is overwritten by the -m option
 ```
 
 
