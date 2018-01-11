@@ -119,14 +119,14 @@ $CMD_PCOC_DOCKER [SOME PCOC TOOL] [SOME PCOC OPTIONS]
 
 Based on biological relevance of the studied taxon, each user determines manually which species/nodes are good candidates to detect convergence. *Note that the convergence is not detected at the **species** level but rather on **sites** in alignments.*  This is done with the `pcoc_num_tree.py` script.
 
-#### - The 1st step is to "number" the tree: each node in the input tree is labeled and given a number. 
+#### i. The 1st step is to "number" the tree: each node in the input tree is labeled and given a number. 
 
 
 ```{sh}
 $CMD_PCOC_DOCKER pcoc_num_tree.py -t tree_dir/tree.nw -o num_tree.pdf ##takes a few seconds; replace file name of tree.nw with your input tree
 ```
 
-#### - In the 2nd step, you use the numbered tree (output of the 1st step) to write a string corresponding to the convergent scenario you are interested in
+#### ii. In the 2nd step, you use the numbered tree (output of the 1st step) to write a string corresponding to the convergent scenario you are interested in
 
 
 The string looks like `1,2,3/55,56/67`. The syntax is defined as such:
@@ -159,7 +159,7 @@ so the string corresponding to this scenario is:
 
 (Remember that the common ancestor of each clade with a convergent transition has to be the first in the list.)
 
-#### - (Optional) The 3rd step is to visualize the final tree with colored labeled branches (to ascertain that no branch has been forgotten during 2nd step)
+#### iii. (Optional) The 3rd step is to visualize the final tree with colored labeled branches (to ascertain that no branch has been forgotten during 2nd step)
 
 
 ```{sh}
