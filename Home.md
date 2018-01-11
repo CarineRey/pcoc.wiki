@@ -266,11 +266,11 @@ The **PCOC** simulation and benchmark part is done by the `pcoc_sim.py` script. 
 
 > *If you don't have a species tree yet, you can use the dataset from [Besnard *et al.*, 2009](https://doi.org/10.1093/molbev/msp103) used in the **PCOC** paper and courteously provided by the authors:*
 >```{sh}
-#get the corresponding tree, rename it and move it to a new folder
-mkdir -p tree_dir
-wget https://raw.githubusercontent.com/CarineRey/pcoc/master/data/det/cyp_coding.phy_phyml_tree.txt -P tree_dir
-mv tree_dir/cyp_coding.phy_phyml_tree.txt tree_dir/tree.nw
-```
+>#get the corresponding tree, rename it and move it to a new folder
+>mkdir -p tree_dir
+>wget https://raw.githubusercontent.com/CarineRey/pcoc/master/data/det/cyp_coding.phy_phyml_tree.txt -P tree_dir
+>mv tree_dir/cyp_coding.phy_phyml_tree.txt tree_dir/tree.nw
+>```
 
 A typical **PCOC** simulation and detection pipeline is composed of three main steps:
 * Define the convergent scenario(s)
