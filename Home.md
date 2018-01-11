@@ -262,7 +262,8 @@ In both cases previously presented, the options will be exactly the same. The on
 
 ## 1. Usage
 
-The **PCOC** simulation and benchmark part is done by the `pcoc_sim.py` script. see man page for full list of options: `$CMD_PCOC_DOCKER pcoc_sim.py -h`
+The **PCOC** simulation and benchmark part is done by the `pcoc_sim.py` script.
+*(see man page for full list of options: `$CMD_PCOC_DOCKER pcoc_sim.py -h`)*
 
 > *If you don't have a species tree yet, you can use the dataset from [Besnard *et al.*, 2009](https://doi.org/10.1093/molbev/msp103) used in the **PCOC** paper and courteously provided by the authors:*
 >```{sh}
