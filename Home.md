@@ -133,7 +133,7 @@ The string looks like `1,2,3/55,56/67`. The syntax is defined as such:
 
 * a clade of nodes corresponding to a same convergent transition is written as a list of node IDs separated by a `,`. **The node ID corresponding to the initial convergent transition must be the first number** (here, `1`, `55` and `67`).
 
-* each independant set of nodes corresponding to independant convergent clades are separated by a `/`.
+* each independent set of nodes corresponding to independent convergent clades are separated by a `/`.
 
 
 In the example dataset used in the **PCOC** paper, species with the convergent phenotypes are (see the figure in num_tree.pdf for the node IDs):
@@ -340,10 +340,10 @@ In the convergent scenario, **PCOC** "traverses" the tree starting from the root
 
 *Alternatively, you can use the C10 profiles (containing 10 amino-acid profiles) instead of C60 using* `-CATX_sim 10`.
 
-By default, only one couple of profiles is used for a scenario but you can use the `-nb_sampled_couple` to increase this number and generate independent alignments corresponding to the same scenario.
+By default, only one couple of profiles is used for a scenario but you can use the `-nb_sampled_couple` to increase this number. This will generate multiple sets of independent alignments corresponding to the same convergent scenario.
 
 
-To incerase the likelihood of the data, you can add some noise in the simulated data. You can either:
+To increase the likelihood of the data, you can add some noise in the simulated data. You can either:
     
 * add noise in the alignment by adding profiles in the tree (see associated paper) using `--ali_noise`
 
