@@ -182,7 +182,7 @@ With the option `-f`, you can fix the threshold at which a position is retained 
 $CMD_PCOC_DOCKER pcoc_det.py -t tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario -f 0.8
 ```
 
-Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where "yyyymmdd_hhmmss" corresponds to date and time of the analysis.
+Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where `yyyymmdd_hhmmss` corresponds to date and time of the analysis.
 
 You will find:
 
@@ -363,6 +363,9 @@ pcoc_sim.py [...]  -pcoc -topo #do not include -ident
 ```
 
 By default, C10 amino-acid profiles are used in the estimation part instead of the C60 amino-acid profiles in the simulation part. *Alternatively, you can use the C60 profiles instead of C10 using* `-CATX_est 60`. *Note that* `-CATX_est` *is different from* `-CATX_sim` *used in the simulation part.*
+
+Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where `yyyymmdd_hhmmss` corresponds to date and time of the analysis.
+
 
 ## 2. Some examples taken from the PCOC paper
 
