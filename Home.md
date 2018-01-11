@@ -195,43 +195,41 @@ You will find:
 
 #### Graphical output options:
     
-You can get a graphical output for all positions using  ` --plot_complete_ali ` (default is pdf output, add `--svg` for svg output)
+* You can get a graphical output for all positions using  `--plot_complete_ali ` (default is pdf output, add `--svg` for svg output)
     
-```{sh}
-$CMD_PCOC_DOCKER pcoc_det.py -t  tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario --plot_complete_ali
-```
-You will additionnally find in the output directory:
-
-* `ali_plot_complete.pdf`: a plot of the tree, the complete alignment and the posterior probability according to PCOC models (only if `--plot_complete_ali` has been used)
+    ```{sh}
+    $CMD_PCOC_DOCKER pcoc_det.py -t tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario --plot_complete_ali
+    ```
+    You will additionnally find in the output directory `ali_plot_complete.pdf`. This file contains a plot of the tree, the complete alignment and the posterior probability according to PCOC models (only if `--plot_complete_ali` has been used)
   
-* You can get a graphical output for only the filtered positions using ` --plot ` and reorder them in function of their posterior probability with `--reorder`
+* You can get a graphical output for the filtered positions only using `--plot` and reorder them in function of their posterior probability with `--reorder`
     
-```{sh}
-$CMD_PCOC_DOCKER pcoc_det.py -t  tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario --plot --reorder
-```
+    ```{sh}
+    $CMD_PCOC_DOCKER pcoc_det.py -t  tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario --plot --reorder
+    ```
 
-You will additionnaly find in the output directory:
+    You will additionnaly find in the output directory:
 
-  * `ali_plot_filtered_PCOC.pdf`: the same plot as `ali_plot_complete.pdf` but filtered for the positions with a posterior probability according to the PCOC model above `-f` threshold (only if `--plot`)
-  * `ali_plot_filtered_PC.pdf`: the same plot as ali_plot_filtered_PCOC.pdf but for the PC model 
-  * `ali_plot_filtered_OC.pdf`: the same plot as ali_plot_filtered_ali_PCOC.pdf but for the OC model 
-  * `ali_plot_filtered_union.pdf`: the same plot with the union of all positions wit the different models
+    * `ali_plot_filtered_PCOC.pdf`: the same plot as `ali_plot_complete.pdf` but filtered for the positions with a posterior probability according to the PCOC model above `-f` threshold (only if `--plot`)
+    * `ali_plot_filtered_PC.pdf`: the same plot as ali_plot_filtered_PCOC.pdf but for the PC model 
+    * `ali_plot_filtered_OC.pdf`: the same plot as ali_plot_filtered_ali_PCOC.pdf but for the OC model 
+    * `ali_plot_filtered_union.pdf`: the same plot with the union of all positions wit the different models
 
- * You can also add user defined sites in the ouput and highlight them
+ * You can also add user defined sites in the output and highlight them
 
-Based on previous work, you can have a list of candidate sites that are susceptible to be under convergent evolution. If you want to visualize how these sites go through the **PCOC** *detection* pipeline, you can choose to specifically display them in the output with the option `-ph`.
+    Based on previous work, you can have a list of candidate sites that are susceptible to be under convergent evolution. If you want to visualize how these sites go through the **PCOC** *detection* pipeline, you can choose to specifically display them in the output with the option `-ph`.
 
-It the example dataset, this is the case for 16 sites (based on Besnard et al. (2009)).
+    In the example dataset, this is the case for 16 sites (based on Besnard et al. (2009)).
 
-```{sh}
-candidates="505,540,572,573,623,665,731,733,749,751,761,770,780,810,839,906"
-```
-You can visualize them by typing:
+    ```{sh}
+    candidates="505,540,572,573,623,665,731,733,749,751,761,770,780,810,839,906"
+    ```
+    You can visualize them by typing:
     
-```{sh}
-$CMD_PCOC_DOCKER pcoc_det.py -t  tree_dir/tree.nw -aa ali.fa -o  output_pcoc_det -m $scenario  -f 0.8 --plot --reorder -ph $candidates
-```
-The sites with a `*` in the image output correspond to the candidate sites (set with `-ph`).
+    ```{sh}
+    $CMD_PCOC_DOCKER pcoc_det.py -t  tree_dir/tree.nw -aa ali.fa -o  output_pcoc_det -m $scenario  -f 0.8 --plot --reorder -ph $candidates
+    ```
+    The sites with a `*` in the image output correspond to the candidate sites (set with `-ph`).
 
 
 
