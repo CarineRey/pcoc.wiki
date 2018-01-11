@@ -345,11 +345,13 @@ By default, only one couple of profiles is used for a scenario but you can use t
 
 To increase the likelihood of the data, you can add some noise in the simulated data. You can either:
     
-* add noise in the alignment by adding profiles in the tree (see associated paper) using `--ali_noise`
+* add noise in the alignment by adding profiles in the tree (see **PCOC** paper) using `--ali_noise`
 
-* add noise in the scenario by modyfiyng the branch length after simulating the data to use mis-estimated branch lengths for the folowing detection part using `--bl_noise`
+* add noise in the scenario by modifying the branch lengths after simulating the data using `--bl_noise`. This will allow to use a different tree for the simulation and the detection part by mimicking mis-estimated branch lengths.
 
-### Test for convergence in the simulated data using different methods (including **PCOC**)
+
+
+### c. Test for convergence in the simulated data using different methods (including **PCOC**)
 
 Finally, **pcoc_det.py** can use and compare 3 methods to detect convergence in the simulated dataset:
 *  the **PCOC** models   using  `-pcoc`
