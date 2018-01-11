@@ -261,7 +261,8 @@ In both cases, the options will be exactly the same. The only thing that differs
 ## 1. Usage
 
 The **PCOC** simulation and benchmark part is done by the `pcoc_sim.py` script.
-*(see man page for full list of options: `$CMD_PCOC_DOCKER pcoc_sim.py -h`)*
+
+*(see man page for full list of options:* `$CMD_PCOC_DOCKER pcoc_sim.py -h`)
 
 > *If you don't have a species tree yet, you can use the dataset from [Besnard *et al.*, 2009](https://doi.org/10.1093/molbev/msp103) used in the **PCOC** paper and courteously provided by the authors:*
 >```{sh}
@@ -273,21 +274,21 @@ The **PCOC** simulation and benchmark part is done by the `pcoc_sim.py` script.
 > The other species trees used in the **PCOC** paper are available here: https://github.com/CarineRey/pcoc/tree/master/data/sim/tree_dir
 
 A typical **PCOC** simulation and detection pipeline is composed of three main steps:
-* Define the convergent scenario(s)
-* Simulate the data accordingly (this will be different under different scenarios)
-* Test for convergence in the simulated data using different methods (including **PCOC**)
+* a. Define the convergent scenario(s)
+* b. Simulate the data accordingly (this will be different under different scenarios)
+* c. Test for convergence in the simulated data using different methods (including **PCOC**)
 
 Thus, **PCOC** command-lines will be divided into "blocks" that correspond to the different steps in this pipeline. Prior to each analysis, you will have to define the directory containing your tree(s) (`-td` option) and the output directory (`-o` option).
 
  ```{sh}
-$CMD_PCOC_DOCKER -td tree_dir -o output_pcoc_sim[...]
+$CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim [REST OF OPTIONS]
 ```
 Below, we'll go through all the three "steps"... step by step.
 
 
-### Define the convergent scenarios
+### a. Define the convergent scenarios
 
-In both situations (user-defined or random scenario), **PCOC** will *randomly* choose ONE number of convergent events between a minimum (`c_min`) and a maximum number (`c_max`). If you use `-c`, the number of convergent events will be fixed to `-c`. `c` can still be used in combination with `c_max` to pick `-c` convergent events among `-c_max` events.
+In both situations (user-defined or random scenario), **PCOC** will *randomly* choose ONE number of convergent events between a minimum (`c_min`) and a maximum number (`c_max`). If you use `-c`, the number of convergent events will be fixed to `-c`. (`c` can still be used in combination with `c_max` to pick `-c` convergent events among `-c_max` events.)
 
 To run **PCOC** multiple times and test different scenarios, use the `-n_sc` option. For instance, to repeat the test 10 times:
  ```{sh}
