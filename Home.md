@@ -1,7 +1,5 @@
 # PCOC
 
-![](etc/logo.png)
-
 (For full explanation of the pipeline, see the **PCOC** paper).
 
 **PCOC** is a convergence detection tool with two main facets:
@@ -402,4 +400,4 @@ $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampl
 ```
 
 
-
+![](etc/logo.png)
