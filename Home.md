@@ -361,11 +361,10 @@ Finally, `pcoc_sim.py` can use and compare 3 methods to detect convergence in th
 For instance, to compare the **PCOC** method and the topological method, use 
 
 ```{sh}
-pcoc_sim.py [...]  -pcoc -topo #do not write -ident
+pcoc_sim.py [...]  -pcoc -topo #do not include -ident
 ```
 
-
-For more reality in the PCOC model, by default,  a different set of amino-acid profiles (C10) is used to detect convergence, you can use the C60 profiles using `-CATX_est 60`.
+By default, C10 amino-acid profiles are used in the estimation part instead of the C60 amino-acid profiles in the simulation part. *Alternatively, you can use the C60 profiles instead of C10 using* `-CATX_est 60`. *Note that* `-CATX_est` *is different from* `-CATX_sim` *used in the simulation part.*
 
 ## 2. Some examples taken from the PCOC paper
 
