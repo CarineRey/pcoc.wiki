@@ -319,17 +319,19 @@ To run **PCOC** multiple times and test different scenarios, use the `-n_sc` opt
 
 **PCOC** can not modify the species tree topology but can modify the branch lengths. You can:
 
-* multiply all the branch lengths by a factor X using `--flg`
-* change all the branch langth by a same value X using `--bl_new`
+* multiply all the branch lengths by a factor X using `--flg X`
+* change all the branch length by a same value X using `--bl_new X`
 
 
-### Simulate the data accordingly the convergent scenario
+### b. Simulate the data accordingly the convergent scenario
  
-At once **PCOC** has place the convergent events on the species tree, it will use it to generate:
-     -  an alignment  corresponding to this scenario. 
-     -  an alignment corresponding to the same tree but without convergent evolution (to test false positives)
+Once **PCOC** has placed the convergent events on the species tree, it will use the tree to generate:
 
-*note: the length of the alignments can be set with `-n_sites`*
+     -  an alignment corresponding to this convergent scenario
+
+     -  another alignment corresponding to the same tree but without convergent evolution (to test false positives)
+
+*Of note: the length of the alignments can be set with* `-n_sites`.
 
 Sequence generation is based on the evolution of sequences  from the root to the leaves of the tree according amino-acid profiles (i.e. set of amino-acid frequencies).
 PCOC uses the C60 profiles (containing 60 amino-acid profiles) defined in [(Si Quang et al, 2009)](https://doi.org/10.1093/bioinformatics/btn445). A couple of profiles is draw up and the first is qualified as ancestor and the second convergent.
