@@ -11,7 +11,7 @@
          * you already have an empirical dataset, *i.e.* (at least) an amino-acid alignment and a corresponding species tree
 
 
-* II.  **PCOC** allows users to simulate a dataset and compare the power of methods that detect convergence in it.
+* [II.  **PCOC** allows users to simulate a dataset and compare the power of methods that detect convergence in it.](https://github.com/CarineRey/pcoc/wiki#ii-using-pcoc-to-simulate-a-dataset-and-compare-convergent-detection-methods-in-it)
      * Conditions to use the **PCOC** *simulation* pipeline:
  
         * you want to start a project on convergence and you wonder how many samples are necessary to have sufficient power to detect convergent sites. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size.
