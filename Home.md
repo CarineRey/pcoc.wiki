@@ -355,8 +355,8 @@ To increase the likelihood of the data, you can add some noise in the simulated 
 
 Finally, `pcoc_sim.py` can use and compare 3 methods to detect convergence in the simulated dataset (see **PCOC** paper for more details):
 *  the **PCOC** models using `-pcoc`
-*  a method detecting identical substitutions in convergent clades using `-ident` (first defined in [Zhang and Kumar (1997](https://doi.org/10.1093/oxfordjournals.molbev.a025789)) 
-*  a topological method using `-topo` (defined in [Parker et al. (2013)](https://www.nature.com/articles/nature12511]) 
+*  a method detecting identical substitutions in convergent clades using `-ident` (first defined in [Zhang and Kumar (1997)](https://doi.org/10.1093/oxfordjournals.molbev.a025789)) 
+*  a topological method using `-topo` (defined in [Parker et al. (2013)](https://www.nature.com/articles/nature12511)) 
 
 For instance, to compare the **PCOC** method and the topological method, use 
 
