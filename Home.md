@@ -295,9 +295,9 @@ To run **PCOC** multiple times and test different scenarios, use the `-n_sc` opt
  [...]  -n_sc 10  [...]
 ```
 
- * If you have a given convergent scenario, you have to set the scenario (the so-called `$scenario` variable above) using the same syntax defined in the [previous section](#--in-the-2nd-step-you-use-the-numbered-tree-output-of-the-1st-step-to-write-a-string-corresponding-to-the-convergent-scenario-you-are-interested-in)
+ * If you have a given convergent scenario, you have to set the scenario (the so-called `$scenario` variable [used above](#--optional-the-3rd-step-is-to-visualize-the-final-tree-with-colored-labeled-branches-to-ascertain-that-no-branch-has-been-forgotten-during-2nd-step)) using the same syntax defined in the [previous section](#--in-the-2nd-step-you-use-the-numbered-tree-output-of-the-1st-step-to-write-a-string-corresponding-to-the-convergent-scenario-you-are-interested-in)
 
-The `c_max` will be fixed as the total number of convergent events in the given scenario and the default `c_min` is 2 (except if you use `--c_min`). *Note that `c_min` has to be above 2 because convergence has to happen in at least 2 clades. Likewise, `c_max` has to be below the species number.*
+The `c_max` will be fixed as the total number of convergent events in the given scenario and the default `c_min` is 2 (except if you set `--c_min` to other value > 2). *Note that* `c_min` *has to be above 2 because convergence has to happen in at least 2 clades. Likewise,* `c_max` *has to be below the species number.*
 
 For instance, in the Besnard et al. (2009) dataset, `c_max` = 5. If you want to force **PCOC** to test these 5 events, use `-c 5` (If you set `c_max 5`, **PCOC** will randomly choose a number of events between 2 and 5 among the 5 possible).
  ```{sh}
