@@ -6,29 +6,29 @@
 
 **PCOC** is a convergence detection tool with two main facets:
 
-* I.  **PCOC** allows to detect convergence in a real user-provided dataset (species tree and amino-acid alignment).
+* I.  **PCOC** allows users to detect convergence in an empirical dataset (species tree and amino-acid alignment).
      * Conditions to use the **PCOC** *detection* pipeline:
-         * you already have a real dataset, *i.e.* (at least) an amino-acid alignment and a corresponding species tree
+         * you already have an empirical dataset, *i.e.* (at least) an amino-acid alignment and a corresponding species tree
 
 
 * II.  **PCOC** allows users to simulate a dataset and compare the power of methods that detect convergence in it.
      * Conditions to use the **PCOC** *simulation* pipeline:
  
-        * you want to start a project on convergence and you wonder how many samples are necesary to have enough power to detect convergence. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size.
+        * you want to start a project on convergence and you wonder how many samples are necessary to have sufficient power to detect convergent sites. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size.
 
         * you want to test the underlying model of **PCOC** and compare it to other algorithms used to detect convergence
 
 
-# I. Using **PCOC** to detect convergence in a real dataset
+# I. Using **PCOC** to detect convergence in an empirical dataset
 
 ## 1. Prerequisite on input data
 
 The user needs:
 
 * an amino-acid alignment
-* a "species" tree with values for branch length (or the nearest possible)
+* a "species" tree with values for branch lengths (these values are used by the program)
 
-When you have this data, you can install **PCOC**.
+Once you have these data, you can install **PCOC**.
 
 If you don't have your data yet, you can use the dataset from [(Besnard *et al.*, 2009)](https://doi.org/10.1093/molbev/msp103) used in the PCOC paper and courteously provided by the authors:
 
@@ -45,7 +45,7 @@ wget https://raw.githubusercontent.com/CarineRey/pcoc/master/data/det/cyp_coding
 mv tree_dir/cyp_coding.phy_phyml_tree.txt tree_dir/tree.nw
 ```
 
-**Of note**: the species tree needs to have the **exact** same labels (same number of labels, same names) as the alignment. If a duplication event occurs in species B, and a gene loss in species C, the "species" tree needs to be modified so that species B appears twice and species C is not present.
+**Of note**: the species tree needs to have the **exact** same labels (same number of labels, same names) as the alignment. If a duplication event occurs in species B, and a gene loss in species C, the "species" tree needs to be modified so that species B appears twice and species C is not present. Of course the names in the alignment must still match those in the tree.
 
 For instance, if the "real" species tree is this,
 ```
@@ -69,7 +69,7 @@ the **input** tree should be this (and not the *real* species tree):
    \-D
 ```
 
-This needs to be taken into account if you want to use **PCOC** in *batch mode*: the same species tree can be used for a batch of alignments *only* if all alignments harbours the same number of sequences per species. This is a current limitation that will be developed in the future.
+This needs to be taken into account if you want to use **PCOC** in *batch mode*: the same species tree can be used for a batch of alignments *only* if all alignments harbor the same number of sequences per species. This is a current limitation that will be lifted in the future.
 
 ## 2. **PCOC** Installation
 
