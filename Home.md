@@ -2,7 +2,7 @@
 
 ![](etc/logo.png)
 
-(For full explanation of the pipeline, see the [associated paper](www.waitforit.org)).
+(For full explanation of the pipeline, see the **PCOC** paper).
 
 **PCOC** is a convergence detection tool with two main facets:
 
