@@ -371,13 +371,14 @@ By default, C10 amino-acid profiles are used in the estimation part instead of t
 In this section, some command-lines used in the **PCOC** paper will be used as examples but option values have been changed to reduce the computational time.
 
 The 2nd figure of the paper addresses the impact of:
-* a. the number of convergent events on the capability to detect convergence.
+
+a. the number of convergent events on the ability to detect convergence.
 
 ```{sh}
 $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60
 ```
 
-* b. the branch length on the capability to detect convergence.
+b. the branch lengths on the ability to detect convergence.
 
 ```{sh}
 bl_l="0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1"
@@ -387,14 +388,14 @@ $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 32 -nb_sample
 done
 ```
 
-Some figures of the supplementary data address the robustness of the **PCOC** models toward some noisy simulated dataset:
+Some figures of the supplementary data addresses the robustness of the **PCOC** models towards some noisy simulated dataset.
 
-* a. noise in the alignment
+a. noise in the alignment (for example S8)
 
 ```{sh}
 $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60 --ali_noise
 ```
-* b. noise add in the branch length after simulate the alignment
+b. noise add in the branch length after simulate the alignment (for example S9)
 
 ```{sh}
 $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60 --bl_noise
