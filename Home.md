@@ -331,7 +331,7 @@ At once **PCOC** has place the convergent events on the species tree, it will us
 *note: the length of the alignments can be set with -n_sites*
 
 Sequence generation is based on the evolution of sequences  from the root to the leaves of the tree according amino-acid profiles (i.e. set of amino-acid frequencies).
-PCOC uses the C60 profiles (containing 60 amino-acid profiles) defined in (XXXREFXXX). A couple of profiles is draw up and the first is qualified as ancestor and the second convergent.
+PCOC uses the C60 profiles (containing 60 amino-acid profiles) defined in [(Si Quang et al, 2009)](https://doi.org/10.1093/bioinformatics/btn445). A couple of profiles is draw up and the first is qualified as ancestor and the second convergent.
 In the convergent scenario, PCOC sets the convergent profile to the nodes after a convergent transition node and the other nodes have the ancestral profile (see the pcoc paper for more details).
 You can use the C10 profiles (containing 10 amino-acid profiles) instead of C60 using  `-CATX_sim 10`.
 
