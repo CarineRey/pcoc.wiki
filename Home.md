@@ -97,7 +97,7 @@ What does this command line mean?
 * `` -e LOCAL_USER_ID=`id -u $USER` ``: allows you to get read and write permissions on the ouput files (if you remove this part of the command line, files will belong to the root user).
 * `-v $PWD:$PWD`: allows sharing the current directory between your computer and the container.
 * `--rm`: allows automaticlly removing the container when the job is finished (this limits disk space usage)
-* `-e CWD=$PWD` : allows to specify the current working directory and use relative path from this directory (here `$PWD`) 
+* `-e CWD=$PWD` : allows specifying the current working directory and use relative path from this directory (here `$PWD`) 
 *  `carinerey/pcoc ` is the name of the docker image hosted on DockerHub
 *  `[SOME PCOC TOOL] [SOME PCOC OPTIONS] ` is the command run in the container (see below)
 
