@@ -295,7 +295,7 @@ To run **PCOC** multiple times and test different scenarios, use the `-n_sc` opt
  pcoc_sim.py [...]  -n_sc 10  [...]
 ```
 
- * If you have a given convergent scenario, you have to set the scenario (the so-called `$scenario` variable [used above](#--optional-the-3rd-step-is-to-visualize-the-final-tree-with-colored-labeled-branches-to-ascertain-that-no-branch-has-been-forgotten-during-2nd-step)) using the same syntax defined in the [previous section](#--in-the-2nd-step-you-use-the-numbered-tree-output-of-the-1st-step-to-write-a-string-corresponding-to-the-convergent-scenario-you-are-interested-in)
+ * If you have a given convergent scenario, you have to set the scenario (the so-called `$scenario` variable [used above](#iii-optional-the-3rd-step-is-to-visualize-the-final-tree-with-colored-labeled-branches-to-ascertain-that-no-branch-has-been-forgotten-during-2nd-step)) using the same syntax defined in the [previous section](#--in-the-2nd-step-you-use-the-numbered-tree-output-of-the-1st-step-to-write-a-string-corresponding-to-the-convergent-scenario-you-are-interested-in)
 
     The `c_max` will be fixed as the total number of convergent events in the given scenario and the default `c_min` is 2 (except if you set `--c_min` to other value > 2). *Note that* `c_min` *has to be above 2 because convergence has to happen in at least 2 clades. Likewise,* `c_max` *has to be below the species number.*
 
@@ -327,9 +327,9 @@ To run **PCOC** multiple times and test different scenarios, use the `-n_sc` opt
  
 Once **PCOC** has placed the convergent events on the species tree, it will use the tree to generate:
 
-     -  an alignment corresponding to this convergent scenario
+* an alignment corresponding to this convergent scenario
 
-     -  another alignment corresponding to a non-convergent scenario (the same tree but without convergent evolution). *This allows for false-positive testing.*
+* another alignment corresponding to a non-convergent scenario (the same tree but without convergent evolution). *This allows for false-positive testing.*
 
 *Of note: the length of the alignments can be set with* `-n_sites`.
 
@@ -355,7 +355,7 @@ To increase the likelihood of the data, you can add some noise in the simulated 
 
 Finally, `pcoc_sim.py` can use and compare 3 methods to detect convergence in the simulated dataset (see **PCOC** paper for more details):
 *  the **PCOC** models using `-pcoc`
-*  a method detecting identical substitutions in convergent clades using `-ident` (defined XXHEREXX) 
+*  a method detecting identical substitutions in convergent clades using `-ident` (first defined in [Zhang and Kumar (1997](https://doi.org/10.1093/oxfordjournals.molbev.a025789)) 
 *  a topological method using `-topo` (defined in [Parker et al. (2013)](https://www.nature.com/articles/nature12511]) 
 
 For instance, to compare the **PCOC** method and the topological method, use 
@@ -368,9 +368,9 @@ By default, C10 amino-acid profiles are used in the estimation part instead of t
 
 ## 2. Some examples taken from the PCOC paper
 
-In this section, some command-lines used in the **PCOC** paper will be used as examples but option values have been change to reduce the computational time.
+In this section, some command-lines used in the **PCOC** paper will be used as examples but option values have been changed to reduce the computational time.
 
-The 2nd figure of the paper address the impact of:
+The 2nd figure of the paper addresses the impact of:
 * a. the number of convergent events on the capability to detect convergence.
 
 ```{sh}
