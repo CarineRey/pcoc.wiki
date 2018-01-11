@@ -370,13 +370,13 @@ In this section, some command-lines used in the **PCOC** paper will be used as e
 
 The 2nd figure of the paper addresses the impact of:
 
-a. the number of convergent events on the ability to detect convergence.
+1. the number of convergent events on the ability to detect convergence.
 
 ```{sh}
 $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60
 ```
 
-b. the branch lengths on the ability to detect convergence.
+2. the branch lengths on the ability to detect convergence.
 
 ```{sh}
 bl_l="0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1"
@@ -388,12 +388,12 @@ done
 
 Some figures of the supplementary data addresses the robustness of the **PCOC** models towards some noisy simulated dataset.
 
-a. noise in the alignment (for example S8)
+1. noise in the alignment (for example S8)
 
 ```{sh}
 $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60 --ali_noise
 ```
-b. noise add in the branch length after simulate the alignment (for example S9)
+2. noise add in the branch length after simulate the alignment (for example S9)
 
 ```{sh}
 $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60 --bl_noise
