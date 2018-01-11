@@ -292,7 +292,7 @@ In both situations (user-defined or random scenario), **PCOC** will *randomly* c
 
 To run **PCOC** multiple times and test different scenarios, use the `-n_sc` option. For instance, to repeat the test 10 times:
  ```{sh}
- [...]  -n_sc 10  [...]
+ pcoc_sim.py [...]  -n_sc 10  [...]
 ```
 
  * If you have a given convergent scenario, you have to set the scenario (the so-called `$scenario` variable [used above](#--optional-the-3rd-step-is-to-visualize-the-final-tree-with-colored-labeled-branches-to-ascertain-that-no-branch-has-been-forgotten-during-2nd-step)) using the same syntax defined in the [previous section](#--in-the-2nd-step-you-use-the-numbered-tree-output-of-the-1st-step-to-write-a-string-corresponding-to-the-convergent-scenario-you-are-interested-in)
@@ -302,7 +302,7 @@ To run **PCOC** multiple times and test different scenarios, use the `-n_sc` opt
     For instance, in the Besnard et al. (2009) dataset, `c_max` = 5. If you want to force **PCOC** to test these 5 events, use `-c 5` (If you set `c_max 5`, **PCOC** will randomly choose a number of events between 2 and 5 among the 5 possible).
      ```{sh}
      $scenario="8,0,1,2,3,4,5,6,7/49,45,46,47,48/38/98,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97/137,133,134,135,136"
-     [...]  -m $scenario  [...]
+     pcoc_sim.py [...]  -m $scenario  [...]
     ```
 
 * If you want to test random convergent scenarios:
@@ -313,7 +313,7 @@ To run **PCOC** multiple times and test different scenarios, use the `-n_sc` opt
     *Note: To be fair when you compare 2 and 7 events in a topology, PCOC will first draw up the maximum number of convergent events and then randomly choose a number between those two (between the* `c_min` *and the* `c_max` *– except if you use* `-c`*) . In fact, it is more simple to place 2 events closest to the root of the tree than 7.*
 
     ```{sh}
-    [...]  -c_min 2 -c_max 7 [...] #this is overwritten by the -m option
+    pcoc_sim.py [...]  -c_min 2 -c_max 7 [...] #this is overwritten by the -m option
     ```
 
 
@@ -353,11 +353,17 @@ To increase the likelihood of the data, you can add some noise in the simulated 
 
 ### c. Test for convergence in the simulated data using different methods (including **PCOC**)
 
-Finally, **pcoc_det.py** can use and compare 3 methods to detect convergence in the simulated dataset:
-*  the **PCOC** models   using  `-pcoc`
-*  a method detecting identical substitutions in convergent clades  using `-ident`
-*  a topological method using  `-topo`
-See the associated paper for more details.
+Finally, `pcoc_sim.py` can use and compare 3 methods to detect convergence in the simulated dataset (see **PCOC** paper for more details):
+*  the **PCOC** models using `-pcoc`
+*  a method detecting identical substitutions in convergent clades using `-ident` (defined XXHEREXX) 
+*  a topological method using `-topo` (defined in [Parker et al. (2013)](https://www.nature.com/articles/nature12511]) 
+
+For instance, to compare the **PCOC** method and the topological method, use 
+
+```{sh}
+pcoc_sim.py [...]  -pcoc -topo #do not write -ident
+```
+
 
 For more reality in the PCOC model, by default,  a different set of amino-acid profiles (C10) is used to detect convergence, you can use the C60 profiles using `-CATX_est 60`.
 
