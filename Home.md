@@ -329,16 +329,18 @@ Once **PCOC** has placed the convergent events on the species tree, it will use 
 
      -  an alignment corresponding to this convergent scenario
 
-     -  another alignment corresponding to the same tree but without convergent evolution (to test false positives)
+     -  another alignment corresponding to a non-convergent scenario (the same tree but without convergent evolution). *This allows for false-positive testing.*
 
 *Of note: the length of the alignments can be set with* `-n_sites`.
 
-Sequence generation is based on the evolution of sequences  from the root to the leaves of the tree according amino-acid profiles (i.e. set of amino-acid frequencies).
-PCOC uses the C60 profiles (containing 60 amino-acid profiles) defined in [(Si Quang et al, 2009)](https://doi.org/10.1093/bioinformatics/btn445). A couple of profiles is draw up and the first is qualified as ancestor and the second convergent.
-In the convergent scenario, PCOC sets the convergent profile to the nodes after a convergent transition node and the other nodes have the ancestral profile (see the pcoc paper for more details).
-You can use the C10 profiles (containing 10 amino-acid profiles) instead of C60 using  `-CATX_sim 10`.
+Sequence generation is based on the evolution of sequences from the root to the leaves of the tree according to amino-acid profiles (*i. e.* sets of amino-acid frequencies).
+**PCOC** uses the C60 profiles (containing 60 amino-acid profiles) defined in [(Si Quang et al, 2009)](https://doi.org/10.1093/bioinformatics/btn445). Among those 60 profiles, 1 couple is picked and the first profile is qualified as "ancestor" and the second as "convergent".
 
-By default, only one couple of profiles is used for a scenario but you can use the `-nb_sampled_couple` to increase this number and generate independant alignments corresponding to the same scenario.
+In the convergent scenario, **PCOC** "traverses" the tree starting from the root with the ancestor profile. Once it reaches a node with a convergent transition, **PCOC** switches from the ancestor to the convergent profile. The other nodes keep the ancestral profile. *In the non-convergent scenario, the ancestor profile is applied to all nodes.*
+
+*Alternatively, you can use the C10 profiles (containing 10 amino-acid profiles) instead of C60 using* `-CATX_sim 10`.
+
+By default, only one couple of profiles is used for a scenario but you can use the `-nb_sampled_couple` to increase this number and generate independent alignments corresponding to the same scenario.
 
 
 To incerase the likelihood of the data, you can add some noise in the simulated data. You can either:
