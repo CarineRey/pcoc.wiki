@@ -242,6 +242,7 @@ ___
 
 # II. Using **PCOC** to simulate a dataset and compare convergent detection methods in it
 
+*If you don't have **PCOC** yet, see [the installation procedure in the first section](#2-pcoc-installation)*
 
 **PCOC** allows users to simulate a dataset and compare **PCOC** with other convergence detection tools (using the simulated dataset). This **PCOC** feature can be used in 2 main situations:
     
@@ -249,16 +250,13 @@ ___
 
 * you want to test the underlying model of **PCOC** and compare it to other algorithms used to detect convergence
 
-In both cases previously presented, the options will be exactly the same. The only thing that differs between these approaches is the definition of the convergence scenario. 
+In both cases, the options will be exactly the same. The only thing that differs between these approaches is the definition of the convergence scenario. 
 
 
 (i) In the first situation, you provide a candidate convergence scenario (relevant to the biology of the studies species). In practice, you have a species tree with given convergent events and you want to test the power of convergent detection tools on this particular topology.
 
-(ii) In the second situation, the convergence scenario will be randomly generated. You have one (or more) species tree(s) and you want to compare the power of **PCOC** with other convergence detection tools under 
- random convergent scenarios on this (these) topologies. 
+(ii) In the second situation, the convergence scenario will be randomly generated. You have one (or more) species tree(s) and you want to compare the power of **PCOC** with other convergence detection tools under random convergent scenarios on this (these) topologies. 
 
-
-*If you have not yet install **PCOC** see [the installation part in the **PCOC** detection pipeline section](#2-pcoc-installation)*
 
 ## 1. Usage
 
@@ -284,7 +282,7 @@ Thus, **PCOC** command-lines will be divided into "blocks" that correspond to th
  ```{sh}
 $CMD_PCOC_DOCKER -td tree_dir -o output_pcoc_sim[...]
 ```
-Below, we'll go through all the "steps" step by step.
+Below, we'll go through all the three "steps"... step by step.
 
 
 ### Define the convergent scenarios
