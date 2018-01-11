@@ -6,7 +6,7 @@
 
 **PCOC** is a convergence detection tool with two main facets:
 
-* I.  **PCOC** allows users to detect convergence in an empirical dataset (species tree and amino-acid alignment).
+* [I.  **PCOC** allows users to detect convergence in an empirical dataset (species tree and amino-acid alignment).](#i-using-pcoc-to-detect-convergence-in-an-empirical-dataset)
      * Conditions to use the **PCOC** *detection* pipeline:
          * you already have an empirical dataset, *i.e.* (at least) an amino-acid alignment and a corresponding species tree
 
