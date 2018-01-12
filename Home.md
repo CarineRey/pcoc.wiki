@@ -236,20 +236,20 @@ You will find:
 ___
 
 
-# II. Using **PCOC** to simulate a dataset and compare convergent detection methods in it
+# II. Using **PCOC** to simulate a dataset and compare methods for detecting convergent evolution on it
 
 *If you don't have **PCOC** yet, see [the installation procedure in the first section](#2-pcoc-installation)*
 
 **PCOC** allows users to simulate a dataset and compare **PCOC** with other convergence detection tools (using the simulated dataset). This **PCOC** feature can be used in 2 main situations:
     
-* you want to start a project on convergence and you wonder how many samples are necesary to have enough power to detect convergence. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size
+* you want to start a project on convergence and you wonder how many samples are necessary to have enough power to detect convergent sites. With the **PCOC** *simulation* pipeline, you can simulate if detection of convergence is possible with a dataset of a given size
 
 * you want to test the underlying model of **PCOC** and compare it to other algorithms used to detect convergence
 
 In both cases, the options will be exactly the same. The only thing that differs between these approaches is the definition of the convergence scenario. 
 
 
-(i) In the first situation, you provide a candidate convergence scenario (relevant to the biology of the studies species). In practice, you have a species tree with given convergent events and you want to test the power of convergent detection tools on this particular topology.
+(i) In the first situation, you provide a candidate convergence scenario (relevant to the biology of the studied species). In practice, you have a species tree with given convergent events and you want to test the power of convergent detection tools on this particular topology.
 
 (ii) In the second situation, the convergence scenario will be randomly generated. You have one (or more) species tree(s) and you want to compare the power of **PCOC** with other convergence detection tools under random convergent scenarios on this (these) topologies. 
 
@@ -291,7 +291,7 @@ To run **PCOC** multiple times and test different scenarios, use the `-n_sc` opt
  pcoc_sim.py [...]  -n_sc 10  [...]
 ```
 
- * If you have a given convergent scenario, you have to set the scenario (the so-called `$scenario` variable [used above](#iii-optional-the-3rd-step-is-to-visualize-the-final-tree-with-colored-labeled-branches-to-ascertain-that-no-branch-has-been-forgotten-during-2nd-step)) using the same syntax defined in the [previous section](#--in-the-2nd-step-you-use-the-numbered-tree-output-of-the-1st-step-to-write-a-string-corresponding-to-the-convergent-scenario-you-are-interested-in)
+ * If you have a given convergent scenario, you have to set the scenario (the so-called `$scenario` variable [used above](#iii-optional-the-3rd-step-is-to-visualize-the-final-tree-with-colored-labeled-branches-to-ascertain-that-no-branch-has-been-forgotten-during-2nd-step)) using the same syntax defined in the [previous section](#--in-the-2nd-step-you-use-the-numbered-tree-output-of-the-1st-step-to-write-a-string-corresponding-to-the-convergent-scenario-you-are-interested-in).
 
     The `c_max` will be fixed as the total number of convergent events in the given scenario and the default `c_min` is 2 (except if you set `--c_min` to other value > 2). *Note that* `c_min` *has to be above 2 because convergence has to happen in at least 2 clades. Likewise,* `c_max` *has to be below the species number.*
 
@@ -319,13 +319,13 @@ To run **PCOC** multiple times and test different scenarios, use the `-n_sc` opt
 * change all the branch length by a same value X using `--bl_new X`
 
 
-### b. Simulate the data accordingly the convergent scenario
+### b. Simulate the data according to the convergent scenario
  
 Once **PCOC** has placed the convergent events on the species tree, it will use the tree to generate:
 
 * an alignment corresponding to this convergent scenario
 
-* another alignment corresponding to a non-convergent scenario (the same tree but without convergent evolution). *This allows for false-positive testing.*
+* another alignment corresponding to a non-convergent scenario (the same tree but without convergent evolution). *This allows for measuring the rate of false-positives.*
 
 *Of note: the length of the alignments can be set with* `-n_sites`.
 
@@ -339,7 +339,7 @@ In the convergent scenario, **PCOC** "traverses" the tree starting from the root
 By default, only one couple of profiles is used for a scenario but you can use the `-nb_sampled_couple` to increase this number. This will generate multiple sets of independent alignments corresponding to the same convergent scenario.
 
 
-To increase the likelihood of the data, you can add some noise in the simulated data. You can either:
+To increase the realism of the simulation, you can add some noise in the simulated data. You can either:
     
 * add noise in the alignment by adding profiles in the tree (see **PCOC** paper) using `--ali_noise`
 
