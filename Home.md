@@ -341,9 +341,9 @@ By default, only one couple of profiles is used for a scenario but you can use t
 
 To increase the realism of the simulation, you can add some noise in the simulated data. You can either:
     
-* add noise in the alignment by adding profiles in the tree (see **PCOC** paper) using `--ali_noise`
+* add noise in the alignment by using different profiles in the non-convergent part of the tree (see **PCOC** paper) using `--ali_noise`
 
-* add noise in the scenario by modifying the branch lengths after simulating the data using `--bl_noise`. This will allow to use a different tree for the simulation and the detection part by mimicking mis-estimated branch lengths.
+* add noise in the scenario by modifying the branch lengths after simulating the data using `--bl_noise`. This will allow using a different tree for the simulation and the detection part by mimicking mis-estimated branch lengths.
 
 
 
@@ -354,7 +354,7 @@ Finally, `pcoc_sim.py` can use and compare 3 methods to detect convergence in th
 *  a method detecting identical substitutions in convergent clades using `-ident` (first defined in [Zhang and Kumar (1997)](https://doi.org/10.1093/oxfordjournals.molbev.a025789)) 
 *  a topological method using `-topo` (defined in [Parker et al. (2013)](https://www.nature.com/articles/nature12511)) 
 
-For instance, to compare the **PCOC** method and the topological method, use 
+For instance, to compare the **PCOC** method and the topological method only, use 
 
 ```{sh}
 pcoc_sim.py [...]  -pcoc -topo #do not include -ident
@@ -362,7 +362,7 @@ pcoc_sim.py [...]  -pcoc -topo #do not include -ident
 
 By default, C10 amino-acid profiles are used in the estimation part instead of the C60 amino-acid profiles in the simulation part. *Alternatively, you can use the C60 profiles instead of C10 using* `-CATX_est 60`. *Note that* `-CATX_est` *is different from* `-CATX_sim` *used in the simulation part.*
 
-Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where `yyyymmdd_hhmmss` corresponds to date and time of the analysis.
+Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where `yyyymmdd_hhmmss` corresponds to the date and time of the analysis.
 
 
 ## 2. Some examples taken from the PCOC paper
@@ -377,7 +377,7 @@ The 2nd figure of the paper addresses the impact of:
 $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60
 ```
 
-2. the branch lengths on the ability to detect convergence.
+2. the impact of branch lengths on the ability to detect convergence.
 
 ```{sh}
 bl_l="0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1"
@@ -387,7 +387,7 @@ $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 32 -nb_sample
 done
 ```
 
-Some figures of the supplementary data addresses the robustness of the **PCOC** models towards some noisy simulated dataset.
+Some figures of the supplementary data address the robustness of the **PCOC** models towards some noisy simulated dataset.
 
 1. noise in the alignment (for example S8)
 
