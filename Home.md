@@ -168,7 +168,7 @@ $CMD_PCOC_DOCKER pcoc_num_tree.py -t tree_dir/tree.nw -o num_tree.pdf -m $scenar
 
 ### B. Run detection analysis 
 
-This is done by the `pcoc_det.py` script.see man page for full list of options: `$CMD_PCOC_DOCKER pcoc_det.py -h`
+This is done by the `pcoc_det.py` script. Please see the man page for the full list of options: `$CMD_PCOC_DOCKER pcoc_det.py -h`
 
 #### Minimal usage:
 
@@ -182,7 +182,7 @@ With the option `-f`, you can fix the threshold at which a position is retained 
 $CMD_PCOC_DOCKER pcoc_det.py -t tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario -f 0.8
 ```
 
-Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where `yyyymmdd_hhmmss` corresponds to date and time of the analysis.
+Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where `yyyymmdd_hhmmss` corresponds to the date and time of the analysis.
 
 You will find:
 
@@ -191,7 +191,7 @@ You will find:
   * `Run_metadata.tsv`: a tabular file with metadata about this run
   * `pcoc_det.log`: a log file
 
-*Of note*: if you want to get the alignment of filtered positions only, add the `--no_cleanup_fasta` option to your command. This will create a directory named `fasta` with these particular positions for each model (PCOC, PC and OC) and the union of them. You will most probably only use the output from the PCOC model (PC and OC outputs are for people interested on PCOC underlying models).
+*Of note*: if you want to get the alignment of filtered positions only, add the `--no_cleanup_fasta` option to your command. This will create a directory named `fasta` with these particular positions for each model (PCOC, PC and OC) and the union of them. You will most probably only use the output from the PCOC model, but the PC and OC outputs are also provided.
 
 #### Graphical output options:
     
@@ -200,7 +200,7 @@ You will find:
     ```{sh}
     $CMD_PCOC_DOCKER pcoc_det.py -t tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario --plot_complete_ali
     ```
-    You will additionnally find in the output directory `ali_plot_complete.pdf`. This file contains a plot of the tree, the complete alignment and the posterior probability according to PCOC models (only if `--plot_complete_ali` has been used)
+    You will additionally find in the output directory `ali_plot_complete.pdf`. This file contains a plot of the tree, the complete alignment and the posterior probability according to PCOC models (only if `--plot_complete_ali` has been used)
   
 * You can get a graphical output for the filtered positions only using `--plot` and reorder them in function of their posterior probability with `--reorder`
     
