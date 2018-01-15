@@ -266,9 +266,9 @@ The **PCOC** simulation and benchmark part is done by the `pcoc_sim.py` script.
 > The other species trees used in the **PCOC** paper are available here: https://github.com/CarineRey/pcoc/tree/master/data/sim/tree_dir
 
 A typical **PCOC** simulation and detection pipeline is composed of three main steps:
-* a. Define the convergent scenario(s)
-* b. Simulate the data accordingly (this will be different under different scenarios)
-* c. Test for convergence in the simulated data using different methods (including **PCOC**)
+* A. Define the convergent scenario(s)
+* B. Simulate the data accordingly (this will be different under different scenarios)
+* C. Test for convergence in the simulated data using different methods (including **PCOC**)
 
 Thus, **PCOC** command-lines will be divided into "blocks" that correspond to the different steps in this pipeline. Prior to each analysis, you will have to define the directory containing your tree(s) (`-td` option) and the output directory (`-o` option).
 
@@ -278,7 +278,7 @@ $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim [REST OF OPTIONS]
 Below, we'll go through all the three "steps"... step by step.
 
 
-### a. Define the convergent scenarios
+### A. Define the convergent scenarios
 
 In both situations (user-defined or random scenario), **PCOC** will *randomly* choose ONE number of convergent events between a minimum (`c_min`) and a maximum number (`c_max`). If you use `-c`, the number of convergent events will be fixed to `-c`. (`c` can still be used in combination with `c_max` to pick `-c` convergent events among `-c_max` events.)
 
@@ -315,7 +315,7 @@ To run **PCOC** multiple times and test different scenarios, use the `-n_sc` opt
 * change all the branch length by a same value X using `--bl_new X`
 
 
-### b. Simulate the data according to the convergent scenario
+### B. Simulate the data according to the convergent scenario
  
 Once **PCOC** has placed the convergent events on the species tree, it will use the tree to generate:
 
@@ -343,7 +343,7 @@ To increase the realism of the simulation, you can add some noise in the simulat
 
 
 
-### c. Test for convergence in the simulated data using different methods (including **PCOC**)
+### C. Test for convergence in the simulated data using different methods (including **PCOC**)
 
 Finally, `pcoc_sim.py` can use and compare 3 methods to detect convergence in the simulated dataset (see **PCOC** paper for more details):
 *  the **PCOC** models using `-pcoc`
