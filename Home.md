@@ -348,7 +348,7 @@ You will find:
 * 
 *
 * Tree_i
-    * `BenchmarkResults.tsv`: a tabular file with
+    * `BenchmarkResults.tsv`: a tabular file containing performance statistics for each Method and for different Threshold, for each simulated dataset.
 
 
 
@@ -364,7 +364,16 @@ You will find:
 | [...]           | [...]     | [...]      | [...]        | [...] |[...]| [...]             | [...]       | [...]     | [...] |[...]| [...] | [...] | [...]       | [...]       | [...]  | [...]                    | [...]         |
 | 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | Identical   | NA        | 100.0 | 0.0 | 100.0 | 0.0   | 0.0         | 1.0         | 0.0    | 5                        | 100           |
 
-    * `Metadata_Scenarios.tsv`: a tabular file with
+    * `Metadata_Scenarios.tsv`: a tabular file containing information about each scenario (Number of convergent transitions,  Number of leaves, ... )
+
+| ScenarioID | numberOfLeaves | Execution_time | InputTree | [...] |
+|------------|----------------|----------------|-----------|-------|
+| Scenario_1 | 41             | 32.8589060307  | tree.nw   | [...] |
+| ...        |                |                |           |       |
+
+   * a directory `nw_trees` containing newick formated tree annotated with convergent transitions for each scenario.
+
+
 
 
 ## 2. Some examples taken from the PCOC paper
