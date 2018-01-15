@@ -342,6 +342,30 @@ By default, C10 amino-acid profiles are used in the estimation part instead of t
 
 Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where `yyyymmdd_hhmmss` corresponds to the date and time of the analysis.
 
+You will find:
+
+* 
+* 
+*
+* Tree_i
+    * `BenchmarkResults.tsv`: a tabular file with
+
+
+
+| RunID           | InputTree | ScenarioID | SimuCoupleID | C1    | C2 | DistanceSimuCouple | Method      | Threshold | FN    | FP  | TN    | TP    | Sensitivity | Specificity | MCC    | NumberOfConvergentEvents | NumberOfSites |
+|-----------------|-----------|------------|--------------|-------|----|--------------------|-------------|-----------|-------|-----|-------|-------|-------------|-------------|--------|--------------------------|---------------|
+| 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | PC          | 0.7       | 26.0  | 2.0 | 98.0  | 74.0  | 0.74        | 0.98        | 0.7416 | 5                        | 100           |
+| [...]           | [...]     | [...]      | [...]        | [...] |[...]| [...]             | [...]       | [...]     | [...] |[...]| [...] | [...] | [...]       | [...]       | [...]  | [...]                    | [...]         |
+| 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | PCOC        | 0.7       | 0.0   | 1.0 | 99.0  | 100.0 | 1.0         | 0.99        | 0.9900 | 5                        | 100           |
+| [...]           | [...]     | [...]      | [...]        | [...] |[...]| [...]             | [...]       | [...]     | [...] |[...]| [...] | [...] | [...]       | [...]       | [...]  | [...]                    | [...]         |
+| 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | OC          | 0.7       | 0.0   | 2.0 | 98.0  | 100.0 | 1.0         | 0.98        | 0.98019| 5                        | 100           |
+| [...]           | [...]     | [...]      | [...]        | [...] |[...]| [...]             | [...]       | [...]     | [...] |[...]| [...] | [...] | [...]       | [...]       | [...]  | [...]                    | [...]         |
+| 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | Topological | 0.7       | 16.0  | 3.0 | 97.0  | 84.0  | 0.84        | 0.97        | 0.81693| 5                        | 100           |
+| [...]           | [...]     | [...]      | [...]        | [...] |[...]| [...]             | [...]       | [...]     | [...] |[...]| [...] | [...] | [...]       | [...]       | [...]  | [...]                    | [...]         |
+| 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | Identical   | NA        | 100.0 | 0.0 | 100.0 | 0.0   | 0.0         | 1.0         | 0.0    | 5                        | 100           |
+
+    * `Metadata_Scenarios.tsv`: a tabular file with
+
 
 ## 2. Some examples taken from the PCOC paper
 
