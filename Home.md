@@ -6,7 +6,7 @@
 
 * [I.  **PCOC** allows users to detect convergence in an empirical dataset (species tree and amino-acid alignment).](#i-using-pcoc-to-detect-convergence-in-an-empirical-dataset)
      * Conditions to use the **PCOC** *detection* pipeline:
-         * you already have an empirical dataset, *i.e.* (at least) an amino-acid alignment and a corresponding species tree
+         * you already have an empirical dataset, *i.e.* (at least) an amino-acid alignment and a corresponding gene tree
 
 
 * [II.  **PCOC** allows users to simulate a dataset and compare the power of methods that detect convergence in it.](https://github.com/CarineRey/pcoc/wiki#ii-using-pcoc-to-simulate-a-dataset-and-compare-convergent-detection-methods-in-it)
@@ -89,9 +89,11 @@ $CMD_PCOC_DOCKER [SOME PCOC TOOL] [SOME PCOC OPTIONS]
 ## 3. Usage
 
 
-### A. Prepare tree for detection analysis: set putative convergent species/nodes
+### A. Prepare tree for detection analysis: set putative convergent leaves/nodes
 
-Based on biological relevance of the studied taxon, each user determines manually where the convergent transitions occurred, and which nodes are assumed to be in the convergent phenotypic state. *Note that the convergence is not detected at the **species** level but rather on **sites** in alignments.*  This is done with the `pcoc_num_tree.py` script.
+Based on biological relevance of the studied taxon, each user determines manually where the convergent transitions occurred, and which nodes are assumed to be in the convergent phenotypic state. This is done with the help of the `pcoc_num_tree.py` script.
+
+ *Note that PCOC aims to detect sites with convergent substitutions in the case of a given set of transitions but not to identify the set of convergent transitions.*  
 
 #### i. The 1st step is to "number" the tree: each node in the input tree is labeled and given a number. 
 
