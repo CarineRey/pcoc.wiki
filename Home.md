@@ -178,6 +178,8 @@ With the option `-f`, you can fix the threshold at which a position is retained 
 $CMD_PCOC_DOCKER pcoc_det.py -t tree_dir/tree.nw -aa ali.fa -o output_pcoc_det -m $scenario -f 0.8
 ```
 
+## 4. Output files
+
 Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where `yyyymmdd_hhmmss` corresponds to the date and time of the analysis.
 
 You will find:
