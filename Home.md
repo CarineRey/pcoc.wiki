@@ -389,7 +389,7 @@ You will find:
         >| Scenario_1 | 41             | 32.8589060307  | tree.nw   | [...] |
         >| [...]        |                |                |           |       |
 
-    + c. a directory `nw_trees` containing newick formated tree annotated with convergent transitions for each scenario. You will find 2 prefix:
+    + c. a directory `nw_trees` containing newick formated trees annotated with convergent transitions for each scenario. You will find 2 prefix:
         + `tree` corresponding to the input topology tree without modification
         + `tree_conv` corresponding to the topology tree with modifications link to the topological method
 
