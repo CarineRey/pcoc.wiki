@@ -1,6 +1,6 @@
 # PCOC
 
-(For full explanation of the pipeline, see the **PCOC** paper).
+(For full explanation of the pipeline, see the [**PCOC** paper](https://doi.org/10.1101/247296)).
 
 **PCOC** is a convergent substitution detection tool with two main facets:
 
@@ -417,12 +417,12 @@ done
 
 Some figures of the supplementary data address the robustness of the **PCOC** models towards some noisy simulated dataset.
 
-1. noise in the alignment (for example S8)
+1. noise in the alignment (for example Supplementary figure S8)
 
 ```{sh}
 $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60 --ali_noise
 ```
-2. noise add in the branch length after simulate the alignment (for example S9)
+2. noise add in the branch length after simulate the alignment (for example Supplementary figure S9)
 
 ```{sh}
 $CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 180 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -cpu 8 --pcoc --ident --topo -CATX_est 10 -CATX_sim 60 --bl_noise
