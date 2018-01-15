@@ -344,37 +344,50 @@ Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where `yyyymmdd
 
 You will find:
 
-* 
-* 
-*
-* Tree_i
-    * `BenchmarkResults.tsv`: a tabular file containing performance statistics for each Method and for different Threshold, for each simulated dataset.
+* 1. `run_metadata.tsv`: a tabular file containing a summary of the used options:
 
+| RunID                                                                     | 20180111_174413                      |
+| Input trees                                                               | tree.nw                              |
+| Run PCOC method                                                           | Yes                                  |
+| Run identical method                                                      | Yes                                  |
+| Run topological method                                                    | Yes                                  |
+| Number of simulated sites                                                 | 100                                  |
+| Profile categories use during estimation                                  | 10                                   |
+| Profile categories use during simulation                                  | 60                                   |
+|[...]                                                                      | [...]                                |
 
+* 2. `tree_metadata.tsv`: a file containing the link between the result directory name and the tree file name for each input tree. (Contain also the execution time)
+
+| Tree_# | Tree_filename | Execution time |
+|--------|---------------|----------------|
+| Tree_1 | tree.nw       | 32.9199180603  |
+| [...]  |               |                |
+
+* 3. `pcoc_sim.log`: a log file
+
+* 4. a result directory `Tree_i` for each input tree containing:
+
+    * a. `BenchmarkResults.tsv`: a tabular file containing metadata and performance statistics for each Method and for different Threshold, for each simulated dataset.
 
 | RunID           | InputTree | ScenarioID | SimuCoupleID | C1    | C2 | DistanceSimuCouple | Method      | Threshold | FN    | FP  | TN    | TP    | Sensitivity | Specificity | MCC    | NumberOfConvergentEvents | NumberOfSites |
 |-----------------|-----------|------------|--------------|-------|----|--------------------|-------------|-----------|-------|-----|-------|-------|-------------|-------------|--------|--------------------------|---------------|
 | 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | PC          | 0.7       | 26.0  | 2.0 | 98.0  | 74.0  | 0.74        | 0.98        | 0.7416 | 5                        | 100           |
-| [...]           | [...]     | [...]      | [...]        | [...] |[...]| [...]             | [...]       | [...]     | [...] |[...]| [...] | [...] | [...]       | [...]       | [...]  | [...]                    | [...]         |
 | 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | PCOC        | 0.7       | 0.0   | 1.0 | 99.0  | 100.0 | 1.0         | 0.99        | 0.9900 | 5                        | 100           |
-| [...]           | [...]     | [...]      | [...]        | [...] |[...]| [...]             | [...]       | [...]     | [...] |[...]| [...] | [...] | [...]       | [...]       | [...]  | [...]                    | [...]         |
 | 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | OC          | 0.7       | 0.0   | 2.0 | 98.0  | 100.0 | 1.0         | 0.98        | 0.98019| 5                        | 100           |
-| [...]           | [...]     | [...]      | [...]        | [...] |[...]| [...]             | [...]       | [...]     | [...] |[...]| [...] | [...] | [...]       | [...]       | [...]  | [...]                    | [...]         |
 | 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | Topological | 0.7       | 16.0  | 3.0 | 97.0  | 84.0  | 0.84        | 0.97        | 0.81693| 5                        | 100           |
 | [...]           | [...]     | [...]      | [...]        | [...] |[...]| [...]             | [...]       | [...]     | [...] |[...]| [...] | [...] | [...]       | [...]       | [...]  | [...]                    | [...]         |
 | 20180111_174413 | tree.nw   | Scenario_1 | A53_C44      | 53    | 44 | 0.424326507329     | Identical   | NA        | 100.0 | 0.0 | 100.0 | 0.0   | 0.0         | 1.0         | 0.0    | 5                        | 100           |
 
-    * `Metadata_Scenarios.tsv`: a tabular file containing information about each scenario (Number of convergent transitions,  Number of leaves, ... )
+    * b. `Metadata_Scenarios.tsv`: a tabular file containing metadata for each scenario (Number of convergent transitions,  Number of leaves, ... )
 
 | ScenarioID | numberOfLeaves | Execution_time | InputTree | [...] |
 |------------|----------------|----------------|-----------|-------|
 | Scenario_1 | 41             | 32.8589060307  | tree.nw   | [...] |
-| ...        |                |                |           |       |
+| [...]        |                |                |           |       |
 
-   * a directory `nw_trees` containing newick formated tree annotated with convergent transitions for each scenario.
-
-
-
+   * c. a directory `nw_trees` containing newick formated tree annotated with convergent transitions for each scenario. You will find 2 prefix:
+        + `tree` corresponding to the input topology tree without modification
+        + `tree_conv` corresponding to the topology tree with modification link to the topological method
 
 ## 2. Some examples taken from the PCOC paper
 
