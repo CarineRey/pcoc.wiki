@@ -2,7 +2,7 @@
 
 (For full explanation of the pipeline, see the **PCOC** paper).
 
-**PCOC** is a convergence detection tool with two main facets:
+**PCOC** is a convergent substitution detection tool with two main facets:
 
 * [I.  **PCOC** allows users to detect convergence in an empirical dataset (species tree and amino-acid alignment).](#i-using-pcoc-to-detect-convergence-in-an-empirical-dataset)
      * Conditions to use the **PCOC** *detection* pipeline:
