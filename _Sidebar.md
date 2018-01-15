@@ -1,7 +1,5 @@
 * [I. Using <strong>PCOC</strong> to detect convergence in an empirical dataset](#i-using-pcoc-to-detect-convergence-in-an-empirical-dataset)
-
   * [1. Prerequisite on input data](#1-prerequisite-on-input-data)
-
   * [2. <strong>PCOC</strong> Installation](#2-pcoc-installation)
 
   * [3. Usage](#3-usage)
