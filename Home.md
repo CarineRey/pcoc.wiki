@@ -24,7 +24,7 @@
 The user needs:
 
 * an amino-acid alignment
-* a "species" tree with values for branch lengths (these values are used by the program)
+* a gene tree with values for branch lengths (these values are used by the program)
 
 Once you have these data, you can install **PCOC**.
 
@@ -43,31 +43,7 @@ wget https://raw.githubusercontent.com/CarineRey/pcoc/master/data/det/cyp_coding
 mv tree_dir/cyp_coding.phy_phyml_tree.txt tree_dir/tree.nw
 ```
 
-**Of note**: the species tree needs to have the **exact** same labels (same number of labels, same names) as the alignment. If a duplication event occurs in species B, and a gene loss in species C, the "species" tree needs to be modified so that species B appears twice and species C is not present. Of course the names in the alignment must still match those in the tree.
-
-For instance, if the "real" species tree is this,
-```
-         /-A
-      /-|
-   /-|   \-B (duplication event)
-  |  |
---|   \-C (gene loss)
-  |
-   \-D
-```
-the **input** tree should be this (and not the *real* species tree):
-
-```
-      /-A
-   /-|
-  |  |   /-B1
---|   \-|
-  |      \-B2
-  |
-   \-D
-```
-
-This needs to be taken into account if you want to use **PCOC** in *batch mode*: the same species tree can be used for a batch of alignments *only* if all alignments harbor the same number of sequences per species. This is a current limitation that will be lifted in the future.
+**Of note**: the gene tree needs to have the **exact** same labels (same number of labels, same names) as the alignment.
 
 ## 2. **PCOC** Installation
 
