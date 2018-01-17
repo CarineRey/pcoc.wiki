@@ -8,7 +8,7 @@
 
     * [B. Run detection analysis](#b-run-detection-analysis)
 
-    * [4. Output files](#4-output-files)
+  * [4. Output files](#4-output-files)
 
 * [II. Using <strong>PCOC</strong> to simulate a dataset and compare methods for detecting convergent evolution on it](#ii-using-pcoc-to-simulate-a-dataset-and-compare-methods-for-detecting-convergent-evolution-on-it)
   * [1. Usage](#1-usage)
