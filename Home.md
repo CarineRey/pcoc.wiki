@@ -366,6 +366,12 @@ By default, C10 amino-acid profiles are used in the estimation part instead of t
 
 ## 2. Output files
 
+To have an example output, you can use the following command line adapted from the example (see below).
+
+```{sh}
+$CMD_PCOC_DOCKER pcoc_sim.py -td tree_dir -o output_pcoc_sim -n_sc 1 -nb_sampled_couple 1 -n_sites 50 -c_min 2 -c_max 7 -c 5 --pcoc --ident --topo
+```
+
 Results are in the folder `output_pcoc_det/RUN_yyyymmdd_hhmmss/` where `yyyymmdd_hhmmss` corresponds to the date and time of the analysis.
 
 You will find:
@@ -384,7 +390,7 @@ You will find:
     >| Profile categories use during simulation     | 60               |
     >|[...]                                         | [...]            |
 
-* 2. `tree_metadata.tsv`: a file containing the link between the result directory name and the tree file name for each input tree. (Contain also the execution time)
+* 2. `tree_metadata.tsv`: a correspondence table between the result directory name(s) `Tree_i` and the tree file name(s). (This contain also the execution time). *In this tutorial we have only used 1 tree but this table is useful if use more input trees (you will then have* `Tree_1`, `Tree_2`, *etc.).* 
 
     >| Tree_# | Tree_filename | Execution time |
     >|--------|---------------|----------------|
