@@ -421,7 +421,7 @@ You will find:
         + `tree` corresponding to the input topology tree without modification
         + `tree_conv` corresponding to the topology tree with modifications link to the topological method
     
-    Each node is labeled by a string starting with 
+        Each node is labeled by a string starting with 
 
     `&&NHX:ND=[NODE NUMBER]:T=True/False:C=True/False`. `T` refers to a node with convergent transition and `C` to nodes with a convergent profile. *In case you used* `--ali_noise` *option, a new field in node labels is added:* `Cz=False/[NUMBER OF NOISY PROFILE]` *(in the tree with prefix* `annotated_` *).*
 
