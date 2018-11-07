@@ -61,8 +61,7 @@ mv cyp_coding.aa.coor_mays.fa ali.fa
 
 #get the corresponding tree, rename it and move it to a new folder
 mkdir -p tree_dir
-wget https://raw.githubusercontent.com/CarineRey/pcoc/master/data/det/cyp_coding.phy_phyml_tree.txt -P tree_dir
-mv tree_dir/cyp_coding.phy_phyml_tree.txt tree_dir/tree.nw
+wget https://raw.githubusercontent.com/CarineRey/pcoc/master/data/det/cyp_coding.phy_phyml_tree.txt -O tree_dir/tree.nw
 ```
 
 **Of note**: the gene tree needs to have the **exact** same labels (same number of labels, same names) as the alignment.
